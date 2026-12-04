@@ -1,15 +1,17 @@
 PATH
   remote: .
   specs:
-    claude-ruby (0.4.2)
-      httparty
+    claude-ruby (0.4.3)
+      httparty (>= 0.24.0)
 
 GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.2)
+    csv (3.3.7)
     docile (1.4.0)
-    httparty (0.21.0)
+    httparty (0.25.1)
+      csv
       mini_mime (>= 1.0.0)
       multi_xml (>= 0.5.2)
     json (2.7.1)
@@ -25,7 +27,7 @@ GEM
     rainbow (3.1.1)
     rake (13.1.0)
     regexp_parser (2.9.0)
-    rexml (3.2.6)
+    rexml (3.4.4)
     rubocop (1.62.0)
       json (~> 2.3)
       language_server-protocol (>= 3.17.0)

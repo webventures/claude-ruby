@@ -8,8 +8,8 @@ Gem::Specification.new do |spec|
   spec.authors = ["Web Ventures Ltd"]
   spec.email = ["gems@dev.webven.nz"]
 
-  spec.summary     = 'A Ruby SDK for the Anthropic Claude API'
-  spec.description = 'Ruby SDK for interacting with the Anthropic API, for generating and streaming messages through Claude AI.'
+  spec.summary     = "Deprecated unofficial Claude client. Use Anthropic's official 'anthropic' gem."
+  spec.description = "This unofficial Ruby client for the Anthropic API is retired. For new development, install the 'anthropic' gem."
   spec.homepage = "https://github.com/webventures/claude-ruby.git"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.0.0"
@@ -23,7 +23,7 @@ Gem::Specification.new do |spec|
     DEPRECATION NOTICE: The 'claude-ruby' gem is deprecated.
 
     Anthropic now provides an official Ruby SDK. Please migrate to:
-      gem install anthropic-sdk-ruby
+      gem install anthropic
 
     More info: https://github.com/anthropics/anthropic-sdk-ruby
     ======================================================================
@@ -38,5 +38,5 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency 'httparty'
+  spec.add_dependency 'httparty', '>= 0.24.0'
 end

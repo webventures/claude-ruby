@@ -3,7 +3,7 @@ require 'json'
 
 warn <<~DEPRECATION
   [DEPRECATION WARNING] The 'claude-ruby' gem is deprecated and no longer maintained.
-  Please switch to the official Anthropic Ruby SDK: gem install anthropic-sdk-ruby
+  Please switch to the official Anthropic Ruby SDK: gem install anthropic
   More info: https://github.com/anthropics/anthropic-sdk-ruby
 DEPRECATION
 
@@ -34,10 +34,17 @@ module Claude
 
     def initialize(api_key, endpoint: nil, timeout: 60)
       @api_key = api_key
-      @endpoint = endpoint || anthropic_endpoint
       @timeout = timeout
 
       raise(ArgumentError, "api_key is required") if api_key.nil?
+
+      unless endpoint.nil? || [anthropic_endpoint, messages_endpoint].include?(endpoint.to_s.delete_suffix('/'))
+        raise ArgumentError, "Custom endpoints are unsupported. Use the official anthropic gem for a custom endpoint."
+      end
+    end
+
+    def inspect
+      "#<#{self.class}>"
     end
 
     def version
@@ -113,12 +120,13 @@ module Claude
     private
 
     def post_api(url, data, timeout)
-      response = HTTParty.post(url, body: data.to_json, headers: headers, timeout: timeout)
-      if response && response['type'] == 'error'
-        raise StandardError.new("#{response['error']['type']}: #{response['error']['message']}")
-      else
-        JSON.parse(response.body)
-      end
+      response = HTTParty.post(url, body: data.to_json, headers: headers, timeout: timeout, follow_redirects: false)
+      raise "Refusing HTTP redirect (#{response.code}) from the Anthropic API" if (300..399).cover?(response.code)
+
+      payload = JSON.parse(response.body)
+      raise "#{payload['error']['type']}: #{payload['error']['message']}" if payload.is_a?(Hash) && payload['type'] == 'error'
+
+      payload
     end
   end
 end

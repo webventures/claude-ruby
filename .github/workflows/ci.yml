@@ -6,8 +6,7 @@ on:
 
 env:
   CI: true
-  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-  
+
 permissions:
   contents: read
 
