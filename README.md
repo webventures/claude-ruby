@@ -3,9 +3,7 @@
 > [!CAUTION]
 > **This gem is deprecated and no longer maintained.**
 >
-> Anthropic now provides an official Ruby SDK: **[anthropic-sdk-ruby](https://github.com/anthropics/anthropic-sdk-ruby)** (gem: [`anthropic-sdk-ruby`](https://rubygems.org/gems/anthropic-sdk-ruby))
->
-> Please migrate to the official gem for the latest features, models, and ongoing support.
+> For new development, use Anthropic's official [`anthropic` gem](https://rubygems.org/gems/anthropic).
 
 ---
 
@@ -13,27 +11,17 @@
 
 `claude-ruby` gem is an unofficial ruby SDK for interacting with the Anthropic API, for generating and streaming messages through Claude
 
-## Installation
+## Migrating to the official SDK
 
-Add this line to your application's Gemfile:
-
-```ruby
-gem 'claude-ruby'
-```
-
-And then execute:
+Install it with `gem install anthropic` or use this entry in your Gemfile.
 
 ```ruby
-$ bundle install
+gem 'anthropic'
 ```
 
-Or install it yourself as:
+Existing applications also need to update their client calls. The official SDK uses `require 'anthropic'` and `Anthropic::Client`. See [Anthropic's Ruby SDK examples](https://github.com/anthropics/anthropic-sdk-ruby#getting-started).
 
-```ruby
-$ gem install claude-ruby
-```
-
-## Usage
+## Legacy client usage
 
 To use this gem you'll need an API key from Anthropic, which can be obtained from the Anthropic console  
 by following the Get API Access link on the [Anthropic API page](https://www.anthropic.com/api).
@@ -219,13 +207,7 @@ response = claude_client.messages(messages,
 
 ## Custom endpoint
 
-By default claude-ruby will use the latest official Anthropic API endpoint at the time that the gem version is released.
-
-You can optionally optionally override this - e.g. for testing, or for using a beta endpoint.
-
-```ruby
-claude_client = Claude::Client.new(api_key, endpoint: 'your-custom-endpoint')
-```
+The legacy client sends requests to `https://api.anthropic.com/v1/messages`. Earlier versions accepted a custom `endpoint:` option but still sent requests to Anthropic. Version 0.4.3 raises an error when given a different endpoint, before sending a request.
 
 ## Vision
 
@@ -289,4 +271,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 ## Trademarks
 
 This is an unofficial gem which has not been developed by Anthropic.  
-We make no claims for the trademarks of 'Anthropic' and 'Claude', which are registered by Anthropic PBC. 
+We make no claims for the trademarks of 'Anthropic' and 'Claude', which are registered by Anthropic PBC.
